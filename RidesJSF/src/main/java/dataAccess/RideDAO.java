@@ -136,7 +136,20 @@ public class RideDAO {
 	    query.setParameter("price", price);
 	    return query.getResultList();
 	}
-	
+
+	public List<Ride> getDatakoBidaiak(Date date) {
+		if (date == null) {
+			return new ArrayList<>();
+		}
+		java.sql.Date sqlDate = new java.sql.Date(date.getTime());
+		TypedQuery<Ride> query = em.createQuery("SELECT r FROM Ride r WHERE r.date = :date",
+				Ride.class);
+		query.setParameter("date", sqlDate);
+		List<Ride> rides = query.getResultList();
+		System.out.println("Aurkitutako bidaiak: " + rides.size());
+		return rides;
+	}
+
 
 
 

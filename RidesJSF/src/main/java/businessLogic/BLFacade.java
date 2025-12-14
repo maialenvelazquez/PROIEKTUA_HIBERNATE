@@ -91,6 +91,8 @@ public interface BLFacade  {
 	
 	public List<Ride> getRidesByPrice(float price);
 	
+	public List<Ride> getDatakoBidaiak (Date data);
+	
 
 	
 }

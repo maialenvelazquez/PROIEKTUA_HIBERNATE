@@ -208,14 +208,15 @@ public class HibernateDataAccess {
 	    openEntityManager();
 	    try {
 	        List<Ride> rides = rideDAO.getRidesByPrice(price);
-	        System.out.println("Rides encontrados en DAO: " + rides.size());
-	        for (Ride r : rides) {
-	            System.out.println(r.getDepartCity() + " -> " + r.getArrivalCity() + " = " + r.getPrice());
-	        }
 	        return rides;
 	    } finally {
 	        closeEntityManager();
 	    }
+	}
+	
+	public List<Ride> getDatakoBidaiak (Date date) {
+		List <Ride> rides = rideDAO.getDatakoBidaiak(date);
+		return rides;
 	}
 
 

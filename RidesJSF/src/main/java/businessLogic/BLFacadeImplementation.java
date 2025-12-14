@@ -164,5 +164,10 @@ public class BLFacadeImplementation implements BLFacade {
 		return dbManager.getRidesByPrice(price);
 	}
 
+	@Override
+	public List<Ride> getDatakoBidaiak(Date data) {
+		return dbManager.getDatakoBidaiak(data);
+	}
+
 
 }

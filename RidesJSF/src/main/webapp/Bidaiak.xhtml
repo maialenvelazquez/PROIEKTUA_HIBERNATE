@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Data baten bidai guztiak erakutsi</title>
+	<style>
+		body {
+    		margin: 0;
+   			padding: 0;
+    		background: linear-gradient(135deg, #003973, #E5E5BE);
+    		font-family: "Inter", sans-serif;
+    		display: flex;
+    		justify-content: center;
+    		align-items: center;
+    		min-height: 100vh;
+		}
+	
+		form {
+    		background: #ffffff;
+    		padding: 30px;
+    		border-radius: 12px;
+    		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    		width: 100%;
+    		max-width: 700px;
+    		animation: fadeIn 0.6s ease-out;
+    		text-align: center;
+		}
+
+		h1 {
+    		font-size: 24px;
+    		font-weight: 700;
+    		color: #003973;
+    		margin-bottom: 20px;
+    		text-align: center;
+		}
+
+		.ui-inputfield,
+		.ui-calendar,
+		.ui-selectonemenu {
+    		width: 100%;
+    		padding: 8px 10px;
+    		font-size: 13px;
+    		border-radius: 6px;
+    		border: 1px solid #ccc;
+    		transition: border-color 0.3s;
+    		margin-top: 4px;
+		}
+
+		.ui-inputfield:focus,
+		.ui-calendar:focus,
+		.ui-selectonemenu:focus {
+    		outline: none;
+    		border-color: #003973;
+		}
+
+		.ui-button {
+    		width: auto;
+    		padding: 8px 16px !important;
+    		border-radius: 6px !important;
+    		border: none !important;
+    		font-size: 14px !important;
+    		font-weight: 600 !important;
+    		background: #003973 !important;
+    		color: white !important;
+    		cursor: pointer;
+    		transition: 0.3s ease;
+    		margin-top: 10px;
+		}
+
+		.ui-button:hover {
+    		background: #012a57 !important;
+		}
+
+		.back-btn {
+   			background: #E5E5BE !important;
+    		color: #003973 !important;
+    		padding: 6px 12px !important;
+    		font-size: 12px !important;
+    		border-radius: 5px !important;
+   			margin-top: 15px;
+		}
+
+		.back-btn:hover {
+   			background: #d6d6a8 !important;
+		}
+
+		.message-box,
+		.messages {
+    		margin-top: 12px;
+    		text-align: center;
+    		color: #c0392b;
+    		font-weight: 600;
+    		font-size: 13px;
+		}
+
+		.wide-table {
+    		margin-top: 15px;
+    		width: 100%;
+    		border-collapse: collapse;
+    		font-size: 13px;
+		}
+
+		.wide-table th,
+		.wide-table td {
+    		border: 1px solid #ddd;
+    		padding: 8px;
+    		text-align: center;
+		}
+
+		.wide-table th {
+    		background: #003973;
+    		color: white;
+    		font-weight: 600;
+		}
+
+
+		.col-depart,
+		.col-arrival,
+		.col-email,
+		.col-price {
+    		text-align: center;
+		}
+
+
+		@keyframes fadeIn {
+    		from { opacity: 0; transform: translateY(20px); }
+    		to   { opacity: 1; transform: translateY(0); }
+		}
+
+	</style>
+</h:head>
+<h:body>
+	<h:form id="rideForm">
+		<h1>Data baten bidai guztiak erakutsi</h1>
+		<h:panelGrid columns="3" style="margin-bottom:20px;">
+			<h:outputLabel for="data" value="Data:" />
+			<p:calendar id="data"
+				value="#{bidaiakBean.date}" navigator="true"
+				dateFormat="dd/MM/yyyy" showIcon="true" mode="popup">
+				<p:ajax event="dateSelect"
+					listener="#{bidaiakBean.onDateSelect}" />
+			</p:calendar>
+			<h:message for="data" />
+		</h:panelGrid>
+		<p:commandButton value="Bilatu"
+			actionListener="#{bidaiakBean.getDatakoBidaiak}"
+			process="@form" update="rideTable mezuak" />
+		<h:outputText value="Eskuragarri dauden bidaiak:"
+			style="font-weight:bold; display:block; margin-top:20px;" />
+		<h:panelGroup rendered="#{not empty facesContext.messageList}"
+			layout="block">
+			<div class="message-box">
+				<h:messages id="mezuak" layout="table" showSummary="true"
+					showDetail="false" />
+			</div>
+		</h:panelGroup>
+		<p:dataTable id="rideTable" var="ride"
+			value="#{bidaiakBean.results}"
+			emptyMessage="Ez dago hautatutako irizpideekin bat datozen bidaiarik."
+			styleClass="wide-table">
+			<p:column headerText="DEPART CITY"
+				style="width:20%; text-align:center;">
+				<h:outputText value="#{ride.departCity}" />
+			</p:column>
+			<p:column headerText="ARRIVAL CITY"
+				style="width:20%; text-align:center;">
+				<h:outputText value="#{ride.arrivalCity}" />
+			</p:column>
+			<p:column headerText="DRIVER EMAIL"
+				style="width:40%; text-align:center;">
+				<h:outputText value="#{ride.driver.email}" />
+			</p:column>
+			<p:column headerText="PRICE (€)" style="width:20%; text-align:center;">
+				<h:outputText value="#{ride.price}" />
+			</p:column>
+		</p:dataTable>
+		<br />
+		<br />
+		<p:commandButton value="Atzera"
+			action="#{bidaiakBean.close}" />
+	</h:form>
+</h:body>
+</html>
