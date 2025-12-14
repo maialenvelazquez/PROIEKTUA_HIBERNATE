@@ -1,0 +1,206 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui">
+<f:view>
+<h:head>
+    <title>Kontsultak</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #003973, #E5E5BE); 
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.6s ease-out;
+            width: 420px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #003973;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        td {
+            padding: 8px 5px;
+            color: #003973;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .ui-inputfield, .ui-selectonemenu, .ui-calendar {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            transition: border-color 0.3s;
+            margin-top: 4px;
+        }
+
+        .ui-inputfield:focus, .ui-selectonemenu:focus, .ui-calendar:focus {
+            outline: none;
+            border-color: #003973;
+        }
+
+        .ui-button {
+            width: auto;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            background: #003973 !important;
+            color: white !important;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .ui-button:hover {
+            background: #012a57 !important;
+        }
+
+        .back-btn {
+            background: #E5E5BE !important;
+            color: #003973 !important;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: #d6d6a8 !important;
+        }
+
+        .messages {
+            margin-top: 12px;
+            color: #c0392b;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .ui-datatable {
+            margin-top: 15px;
+        }
+
+        .emptyMessage {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="form-container">
+        <h:form id="queryForm">
+            <h1>Query a ride:</h1>
+            <table>
+                <tr>
+                    <td>Irteera hiria:</td>
+                    <td>
+                        <p:selectOneMenu id="departCity" value="#{queryRideBean.departCity}" required="true">
+                            <f:selectItems value="#{queryRideBean.departCities}" var="city"
+                                itemValue="#{city}" itemLabel="#{city}" />
+                            <p:ajax listener="#{queryRideBean.updateArrivalCities}" update="arrivalCity rideTable" />
+                        </p:selectOneMenu>
+                        <h:message for="departCity" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Helmuga hiria:</td>
+                    <td>
+                        <p:selectOneMenu id="arrivalCity" value="#{queryRideBean.arrivalCity}" required="true">
+                            <f:selectItems value="#{queryRideBean.destinationCities}" var="arrival"
+                                itemValue="#{arrival}" itemLabel="#{arrival}" />
+                        </p:selectOneMenu>
+                        <h:message for="arrivalCity" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Data:</td>
+                    <td>
+                        <p:calendar id="data" value="#{queryRideBean.data}" navigator="true"
+                            dateFormat="dd/MM/yyyy" required="true" label="Data"
+                            requiredMessage="Mesedez, data bat hautatu."
+                            showIcon="true" mode="popup">
+                            <p:ajax event="dateSelect" listener="#{queryRideBean.onDateSelect}" update="mezuak" />
+                        </p:calendar>
+                        <h:message for="data" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" style="text-align:center;">
+                        <p:commandButton value="Bilatu" action="#{queryRideBean.getRides}"
+                            process="@form" update="@form" styleClass="ui-button" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" style="text-align:center;">
+                        Eskuragarri dauden bidaiak:
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <h:messages id="mezuak" class="messages" />
+                        <p:dataTable id="rideTable" var="ride" value="#{queryRideBean.results}"
+                            emptyMessage="Ez dago hautatutako irizpideekin bat datozen bidaiarik.">
+                            <p:column headerText="Gidaria">
+                                <h:outputText value="#{ride.driver.email}" />
+                            </p:column>
+                            <p:column headerText="Eserleku libreak">
+                                <h:outputText value="#{ride.places}" />
+                            </p:column>
+                            <p:column headerText="Prezioa">
+                                <h:outputText value="#{ride.price}" />
+                            </p:column>
+                        </p:dataTable>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" style="text-align:center;">
+                        <p:commandButton value="Atzera" immediate="true"
+                            action="#{queryRideBean.close}" ajax="false"
+                            styleClass="back-btn" />
+                    </td>
+                </tr>
+            </table>
+        </h:form>
+    </div>
+</h:body>
+</f:view>
+</html>

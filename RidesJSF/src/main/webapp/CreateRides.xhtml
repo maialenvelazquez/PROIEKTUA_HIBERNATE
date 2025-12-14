@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<f:view>
+<h:head>
+    <title>Create Ride</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #003973, #E5E5BE); 
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.6s ease-out;
+            width: 420px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #003973;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input, .ui-inputfield {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 13px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, .ui-inputfield:focus {
+            border-color: #003973;
+            outline: none;
+        }
+
+        button, .ui-button {
+            width: auto;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            background: #003973 !important;
+            color: white !important;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover, .ui-button:hover {
+            background: #012a57 !important;
+        }
+
+        .back-btn {
+            background: #E5E5BE !important;
+            color: #003973 !important;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: #d6d6a8 !important;
+        }
+
+        .messages {
+            margin-top: 12px;
+            text-align: center;
+            color: #c0392b;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="form-container">
+        <h:form>
+            <h1>Create a Ride</h1>
+
+            <h:outputLabel for="driverEmail" value="Driver Email:" />
+            <h:inputText id="driverEmail" value="#{createRideBean.driverEmail}" />
+            <h:message for="driverEmail" />
+
+            <h:outputLabel for="departCity" value="Depart City:" />
+            <h:inputText id="departCity" value="#{createRideBean.departCity}" />
+            <h:message for="departCity" />
+
+            <h:outputLabel for="arrivalCity" value="Arrival City:" />
+            <h:inputText id="arrivalCity" value="#{createRideBean.arrivalCity}" />
+            <h:message for="arrivalCity" />
+
+            <h:outputLabel for="seats" value="Number of seats:" />
+            <h:inputText id="seats" value="#{createRideBean.seats}" />
+            <h:message for="seats" />
+
+            <h:outputLabel for="price" value="Price:" />
+            <h:inputText id="price" value="#{createRideBean.price}" />
+            <h:message for="price" />
+
+            <h:outputLabel for="data" value="Date:" />
+            <p:calendar id="data" value="#{createRideBean.rideDate}" navigator="true" />
+            <h:message for="data" />
+
+            <div style="text-align: center; margin-top: 15px;">
+                <p:commandButton value="Create Ride" action="#{createRideBean.createRide}"
+                    process="@form" update="@form" styleClass="ui-button" />
+            </div>
+
+            <h:messages id="messages" class="messages" />
+
+            <div style="text-align: center; margin-top: 10px;">
+                <p:commandButton value="Atzera" immediate="true"
+                    action="#{createRideBean.close}" ajax="false"
+                    styleClass="back-btn" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</f:view>
+</html>

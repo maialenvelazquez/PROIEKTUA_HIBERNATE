@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Data Aukeratu</title>
+</h:head>
+<h:body>
+	<h1>Aukeratu:</h1>
+	<h:form>
+		<h:outputLabel for="data" value="Data: " />
+		<p:calendar id="data" value="#{createRideBean.data}" navigator="true"
+			mode="inline" />
+		<h:message for="data" style="color:red" />
+		<br />
+		<h:commandButton value="Bidaiak erakutsi"
+			action="Bidaiak" />
+		<h:messages globalOnly="true" showDetail="false" style="color:red; font-weight:bold; text-align:center;" />
+	</h:form>
+</h:body>
+</html>

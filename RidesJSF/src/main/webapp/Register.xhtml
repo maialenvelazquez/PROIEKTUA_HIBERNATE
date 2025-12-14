@@ -1,0 +1,169 @@
+ <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui">
+
+<f:view>
+    <h:head>
+        <title>Register</title>
+
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background: linear-gradient(135deg, #003973, #E5E5BE);
+                font-family: "Inter", sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+
+            form-container {
+                background: #ffffff;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+                animation: fadeIn 0.6s ease-out;
+                width: 400px;
+            }
+
+            h1 {
+                font-size: 24px;
+                font-weight: 700;
+                color: #003973;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+
+            table {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            td {
+                padding: 8px 5px;
+                color: #003973;
+                font-size: 14px;
+                font-weight: 600;
+                text-align: left;
+            }
+
+            .ui-inputfield, .ui-password {
+                width: 100%;
+                padding: 8px 10px;   
+                font-size: 13px;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+                transition: border-color 0.3s;
+                margin-top: 4px;
+            }
+
+            .ui-inputfield:focus, .ui-password:focus {
+                outline: none;
+                border-color: #003973;
+            }
+
+            .ui-button {
+                width: auto;
+                padding: 8px 16px;
+                border-radius: 6px;
+                border: none;
+                font-size: 14px;
+                font-weight: 600;
+                background: #003973 !important;
+                color: white !important;
+                cursor: pointer;
+                transition: 0.3s ease;
+            }
+
+            .ui-button:hover {
+                background: #012a57 !important;
+            }
+
+            .back-btn {
+                background: #E5E5BE !important;
+                color: #003973 !important;
+                width: auto;
+                padding: 6px 12px;
+                font-size: 12px;
+                border-radius: 5px;
+                margin-top: 15px;
+            }
+
+            .back-btn:hover {
+                background: #d6d6a8 !important;
+            }
+
+            .global-message {
+                margin-top: 12px;
+                color: #c0392b;
+                font-size: 13px;
+                font-weight: 600;
+                text-align: center;
+            }
+
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <div class="form-container">
+            <h:form id="registerForm">
+
+                <h1>Sortu kontua</h1>
+
+                <table>
+                    <tr>
+                        <td>Izena:</td>
+                        <td>
+                            <p:inputText id="izena" value="#{registerBean.izena}" required="true" />
+                            <h:message for="izena" class="error-message" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Posta elektronikoa:</td>
+                        <td>
+                            <p:inputText id="email" value="#{registerBean.email}" required="true" />
+                            <h:message for="email" class="error-message" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Pasahitza:</td>
+                        <td>
+                            <p:password id="pass" redisplay="true" value="#{registerBean.pasahitza}" required="true" />
+                            <h:message for="pass" class="error-message" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Pasahitza errepikatu:</td>
+                        <td>
+                            <p:password id="pass2" redisplay="true" value="#{registerBean.pasahitza2}" required="true" />
+                            <h:message for="pass2" class="error-message" />
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="text-align: center; margin-top: 15px;">
+                    <p:commandButton value="Sortu" action="#{registerBean.erregistratu}" ajax="false" styleClass="ui-button" />
+                </div>
+
+                <h:messages id="messages" class="global-message" />
+
+                <div style="text-align: center; margin-top: 10px;">
+                    <p:commandButton value="Atzera" immediate="true" action="#{registerBean.close}" ajax="false" styleClass="back-btn" />
+                </div>
+
+            </h:form>
+        </div>
+    </h:body>
+</f:view>
+</html>

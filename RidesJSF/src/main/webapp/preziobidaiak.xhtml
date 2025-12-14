@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Bidaiak Prezioaren Arabera</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #003973, #E5E5BE);
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #003973;
+            text-align: center;
+        }
+
+        .custom-button {
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #003973;
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .custom-button:hover {
+            background-color: #012a57;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>Bidaiak Prezio: #{prezioaBean.prezioa} €</h1>
+        <h:form>
+            <p:dataTable value="#{prezioaBean.filteredRides}" var="ride" paginator="true" rows="10" 
+                         styleClass="rides-table" emptyMessage="Ez da bidaia aurkitu prezio honekin.">
+                <p:column headerText="DEPART CITY">
+                    #{ride.departCity}
+                </p:column>
+                <p:column headerText="ARRIVAL CITY">
+                    #{ride.arrivalCity}
+                </p:column>
+                <p:column headerText="DRIVER EMAIL">
+                    #{ride.driver.email}
+                </p:column>
+                <p:column headerText="RIDE DATE">
+                    <h:outputText value="#{ride.date}">
+                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                    </h:outputText>
+                </p:column>
+                <p:column headerText="PRICE (€)">
+                    #{ride.price}
+                </p:column>
+            </p:dataTable>
+
+            <h:commandButton value="Atzera" action="prezioa.xhtml?faces-redirect=true" styleClass="custom-button"/>
+        </h:form>
+    </div>
+</h:body>
+</html>

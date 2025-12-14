@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Sortu edo Kontsultatu</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #003973, #E5E5BE);
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            gap: 30px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #003973;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: row; 
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .custom-button {
+            padding: 20px 40px;
+            border-radius: 12px;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #003973;
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .custom-button:hover {
+            background-color: #012a57;
+        }
+
+        .messages {
+            margin-top: 15px;
+            color: #c0392b;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <h1>AUKERATU:</h1>
+        <h:form>
+            <div class="button-container">
+                <h:commandButton value="Create Rides" action="CreateRides" styleClass="custom-button" />
+                <h:commandButton value="Query Rides" action="QueryRides" styleClass="custom-button" />
+                <h:commandButton value="Saioa Itxi" action="index" styleClass="custom-button" />
+                 <h:commandButton value="PREZIO BATEN BIDAI GUZTIAK ERAKUTSI" action="prezioa" styleClass="custom-button" />
+            </div>
+            <h:messages globalOnly="true" showDetail="false" styleClass="messages" />
+        </h:form>
+    </div>
+</h:body>
+</html>
